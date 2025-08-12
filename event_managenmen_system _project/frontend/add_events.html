@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Add Event</title>
+    <link rel="stylesheet" href="css/add_events.css" />
+</head>
+<body>
+    <div class="event-container">
+        <h2>Add Event</h2>
+        <input type="text" id="eventName" placeholder="Event Name" />
+        <input type="date" id="eventDate" />
+        <input type="time" id="eventTime" />
+        <input type="datetime-local" id="reminderDateTime" />
+        <input type="text" id="eventLocation" placeholder="Location" />
+        <textarea id="eventDescription" placeholder="Description"></textarea>
+        
+        <button onclick="addEvents()">Save Event</button>
+        <button onclick="goToEvents()">View Saved Events</button>
+    </div>
+    <script src="js/add_events.js"></script>
+</body>
+</html>

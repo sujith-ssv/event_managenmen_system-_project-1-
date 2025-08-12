@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Events</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    ul { list-style: none; padding-left: 0; }
+    li { margin-bottom: 15px; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+    strong { font-size: 1.2em; }
+
+    /* Reminder Popup */
+    #reminderPopup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 9999;
+      width: 300px;
+      text-align: center;
+    }
+    #reminderPopup button {
+      margin: 5px;
+      padding: 6px 12px;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #reminderPopup button:hover { background: #0056b3; }
+    #reminderPopup button.dismiss {
+      background: #dc3545;
+    }
+    #reminderPopup button.dismiss:hover {
+      background: #a71d2a;
+    }
+  </style>
+</head>
+<body>
+  <h1>My Events</h1>
+
+  <input 
+    type="text" 
+    id="searchInput" 
+    placeholder="Search events..." 
+    onkeyup="searchEvents()" 
+    style="padding: 8px; width: 100%; max-width: 400px; margin-bottom: 20px; font-size: 16px;" 
+  />
+
+  <div id="eventsList"></div>
+
+  <!-- Reminder Popup -->
+  <div id="reminderPopup">
+    <h3 id="reminderTitle">Event Reminder</h3>
+    <p id="reminderTime"></p>
+    <button onclick="snoozeReminder()">Snooze 5 min</button>
+    <button class="dismiss" onclick="dismissReminder()">Dismiss</button>
+  </div>
+
+  <!-- Load Events Script -->
+  <script src="js/events.js"></script>
+  <script>
+    // Ensure events are loaded and reminders start checking
+    window.onload = function () {
+      if (typeof loadEvents === "function") {
+        loadEvents();
+      }
+      if (typeof checkReminders === "function") {
+        checkReminders();
+      }
+    };
+  </script>
+</body>
+</html>
